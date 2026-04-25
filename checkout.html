@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - AI Tech Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: var(--card-bg); /* Dark minimalistic */
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 2rem;
+            font-family: inherit;
+        }
+
+        .checkout-container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(13, 17, 28, 0.95);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            margin-top: 2rem;
+        }
+
+        .checkout-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .checkout-header h2 {
+            color: var(--accent-blue);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-summary {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .product-summary img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .product-summary-info h4 {
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+
+        .product-summary-info p {
+            color: var(--accent-purple);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            background: rgba(0, 0, 0, 0.3) !important;
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .form-control option {
+            background: #0a0e17; /* Dark background for dropdown options */
+            color: #fff;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.2s;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .nav-back {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .nav-back:hover {
+            color: var(--accent-blue);
+        }
+
+        #successMessage {
+            display: none;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        #successMessage i {
+            color: #4cd137;
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+        }
+
+        #successMessage h3 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        #successMessage p {
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <a href="computers.html" class="nav-back"><i data-lucide="arrow-left"></i> Back to Store</a>
+
+    <div class="checkout-container" id="checkoutBox">
+        <div class="checkout-header">
+            <h2>Secure Checkout</h2>
+            <p style="color: var(--text-secondary);">Complete your order securely</p>
+        </div>
+
+        <div class="product-summary" id="productSummary">
+            <img src="" id="checkoutImage" alt="Product">
+            <div class="product-summary-info">
+                <h4 id="checkoutName">Loading Product...</h4>
+                <p id="checkoutPrice">--</p>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                    Qty selected: <span id="summaryQty">1</span>
+                </div>
+            </div>
+        </div>
+
+        <form id="checkoutForm">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="fullName" class="form-control" required placeholder="Ex: Ahmed Benali">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" required placeholder="05/06/07 XX XX XX XX" pattern="^(0)(5|6|7)[0-9]{8}$" title="Must be a valid 10-digit Algerian number starting with 05, 06, or 07">
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="quantity" class="form-control" required min="1" max="10" value="1">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>State (Wilaya)</label>
+                    <select id="wilaya" class="form-control" required>
+                        <option value="" disabled selected>Select Wilaya...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Municipality (Commune)</label>
+                    <select id="commune" class="form-control" required disabled>
+                        <option value="" disabled selected>Select Wilaya first...</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit"><i data-lucide="check-circle"></i> Confirm Order</button>
+        </form>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="checkout-container" id="successMessage">
+        <i data-lucide="check-circle-2"></i>
+        <h3>Order Confirmed!</h3>
+        <p>Your request has been sent successfully. We will contact you soon on your phone number.</p>
+        <a href="index.html" class="btn btn-outline" style="margin-top: 2rem; display: inline-block;">Return Home</a>
+    </div>
+
+    <script type="module">
+        import { getProduct, saveOrder } from './js/data.js';
+
+        const wilayaCommunes = {
+            1:  { name: "Adrar", communes: ["Adrar","Aoulef","Timimoun","Reggane","In Zghmir","Tit","Kali","Zaouiet Kounta","Aougrout","Metarfa","Ouled Ahmed Timmi","Bordj Badji Mokhtar","Sali","Akabli","Fenoughil","Tinerkouk","Charouine","Tsabit","Tamest","Tamantit","Tiout","Oueld Aïssa","Bouda","Aougrout","Timokten","Sbaâ","Ouled Saïd","Tamentit","Deldoul"] },
+            2:  { name: "Chlef", communes: ["Chlef","Ténès","Benairia","El Karimia","Taougrite","Beni Haoua","Sobha","Harchoun","Ouled Fares","Sidi Akkacha","Boukadir","Beni Rached","Talassa","Herenfa","Oued Goussine","Dahra","Sendjas","Zeboudja","Sidi Abderrahmane","Moussadek","Oued Sly","Abou El Hassan","El Marsa","Chettia","Sidi Akacha","Bouzeghaia","Ainzeft","Aïn Merane","Oued Fodda","Larhat","Djendel","Aïn Defla","El Bredjene","Zerdeza"] },
+            3:  { name: "Laghouat", communes: ["Laghouat","Ksar El Hirane","Bennasser Ben Chohra","Sidi Makhlouf","Hassi Delaa","Hassi R'Mel","Aïn Madhi","Tadjemout","Kheneg","Gueltat Sidi Saad","Aïn Sidi Ali","Beidha","Brida","El Ghicha","Oued Morra","Oued M'zi","El Haouaita","Tadjrouna","Aflou","El Assafia","Sidi Bouzid","Sebgag","Taouiala","Tamalhat","Oued Serrat","Bennasser Ben Chohra"] },
+            4:  { name: "Oum El Bouaghi", communes: ["Oum El Bouaghi","Aïn Beïda","Aïn M'lila","El Amiria","Souk Naamane","Aïn Fakroun","Rahia","Bir Chouhada","Hanchir Toumghani","El Belala","Aïn Babouche","Behir Chergui","Dhalaa","F'kirina","Ouled Hamla","Bir Lahlou","Aïn Kercha","Hamma Bouziane","El Djazia","Guerbes","Sigus","Ferkane","Rekkis","El Fedjouz","Zorg","M'daourouch","Ouled Gacem","Ksar Sbahi","Ain Zitoun"] },
+            5:  { name: "Batna", communes: ["Batna","Ghassira","Merouana","Seriana","Menaa","El Madher","Tazoult","N'Gaous","Guigba","Ichmoul","Foum Toub","Beni Foudhala","Oued El Ma","Inoughissen","Tigharghar","Aïn Djasser","Ouled Sellam","Tighanimine","El Hassi","Aïn Touta","Boumagueur","Barika","Djerma","Bitam","Maafa","Ouled Si Slimane","Fesdis","El Korsi","Aïn Yagout","Aïn Touta","Chemora","Oued Chaaba","Rahbat"] },
+            6:  { name: "Béjaïa", communes: ["Béjaïa","Amizour","Ferraoun","Taourirt Ighil","Chellata","Tamokra","Timezrit","Souk El Tenine","M'Cisna","Tinebdar","Tichy","Sidi Aïch","Adekar","Akbou","Seddouk","Tazmalt","Aïn Legdjem","Chebla","Kchelata","Melbou","Aokas","Beni Djellil","Fenaia Ilmathen","Toudja","Darguina","Sidi Ayad","Boukhelifa","Tala Hamza","El Kseur","Oued Ghir","Boudjellil"] },
+            7:  { name: "Biskra", communes: ["Biskra","Oumache","Branis","El Haouch","El Kantara","Sidi Okba","Ain Naga","Zeribet El Oued","Besbes","El Feidh","El Ghrous","Ain Zaatout","Garta","Djemorah","Lioua","Lichana","Ourlal","Tolga","Bouchagroune","Foughala","El Bendjer","Bordj Ben Azzouz","Doucen","El Hadjeb","Chetma","M'Khachkha","Sidi Khaled","Ouled Djellal"] },
+            8:  { name: "Béchar", communes: ["Béchar","Erg Ferradj","Timoudi","Igli","Beni Ounif","Boukais","Ouled Khoudir","Meridja","Tamtert","Oulad Khodeir","Taghit","El Ouata","Beni Abbes","Kerzaz","Saoura","Lahmar","Abadla","Kenadsa","Mechraa Houari Boumeddiene"] },
+            9:  { name: "Blida", communes: ["Blida","Chrea","Bouarfa","Oued Djer","Beni Tamou","Boufarik","El Affroun","Chiffa","Mouzaïaville","Oued El Alleug","Beni Mered","Soumaa","Meftah","Khemis Miliana","Larbaa","Souma","Bougara","Chebli","Ben Khellil","Ouled Selama","Benkhelil","Aïn Romana"] },
+            10: { name: "Bouira", communes: ["Bouira","El Asnam","Souk El Khemis","El Hachimia","Rovigo","Sour El Ghozlane","M'Chedallah","Saharidj","Ath Mansour","El Mokrani","Bouderbala","Haizer","Bechloul","Bordj Okhriss","El Khabouzia","Aïn Bessem","Aïn El Hadjar","Dirah","El Adjiba","El Esnam","Oued El Berdi","Timezrit","Ouled Rached","Aomar","Chorfa","Aïn Laloui","Lakhdaria","Kadiria","Dechmia","Djebahia","Ahl El Ksar","Ridane"] },
+            11: { name: "Tamanrasset", communes: ["Tamanrasset","Abalessa","In Ghar","In Guezzam","Tazrouk","Tin Zaouatine","Ideles","Idles"] },
+            12: { name: "Tébessa", communes: ["Tébessa","Morset","El Kouif","Tébessa","Cheria","Bir Dhehab","El Ogla","Drea","Negrine","Bir El Ater","Bekkaria","El Houidjbet","Stah Guentis","El Aouinet","Ferkane","Safsaf El Ouesra","Thlidjene","Boulhaf Dyr","Oum Ali","El Meridj","Bir Mokkadem","Hammamet"] },
+            13: { name: "Tlemcen", communes: ["Tlemcen","Zon","Aïn Tallout","Remchi","El Fehoul","Sebdou","Beni Senous","Beni Mester","Amieur","Aïn Fezza","Dar Yaghmoracen","Mansourah","Beni Boussaid","Hennaya","Ghazaouet","Souahlia","Msirda Fouaga","Aïn Kebira","Souk Thalatha","Bab El Assa","Fillaoucene","Azails","Tienet","El Aricha","Sidi Djillali","Beni Bahdel","Ouled Riah","Honaïne","Nedroma","Beni Khellad","Aïn Ghoraba","Chetouane","Maghnia","Hammam Boughrara","Sidi Medjahed","Benyoub","Plage Madrissa","El Bouïhi","Béni Snous","Aïn Youcef","Terni Beni Hdiel","Zenata","Aïn Nehala"] },
+            14: { name: "Tiaret", communes: ["Tiaret","Tagdempt","Takhemaret","Aïn Dheb","Rahouia","Mehdia","Serghine","Aïn El Hadid","Ajeroud","Bougara","Guertoufa","Sidi Bakhti","Oued Lili","Medroussa","Aïn Kermes","Ksar Chellala","Naaima","Sougueur","Sebaine","Chehaima","Tousnina","Meghila","Sebaïne","Oued El Djemaa","Zmalet El Emir AAK"] },
+            15: { name: "Tizi Ouzou", communes: ["Tizi Ouzou","Aïn El Hammam","Akbil","Freha","Souama","Mechtrass","Irdjen","Timizart","Ait Agouacha","Draa El Mizan","Tizi Gheniff","Boghni","Iferhounène","Aïn Zaouia","Mechtras","Ouadhia","Azzefoun","Tigzirt","Djebel Aissa Mimoun","Iflissen","Beni Zmenzer","Ifigha","Ait Yahia","Ait Mahmoud","Maâtkas","Ait Bouadou","Illoula Oumalou","Beni Aissi","Beni Zikki","Beni Douala","Agouni Gueghrane","Iboudrarène","Imsouhel","Draa Ben Khedda","Naciria","Baghlia","Sidi Naâmane","Aghrib","Imsouhal","L'Arba Nath Irathen","Tizi Rached","Ait Toudert","Ouled Aïssa","Bouzeguene","El Flaye","Ait Yahia Moussa","Aïn Defla","Tizi Ouzou","Akerrou","Makouda","Tadmait","Tirmitine","Ait Khelili","Souk El Thenine de Makouda"] },
+            16: { name: "Algiers", communes: ["Alger Centre","Sidi M'Hamed","El Madania","Hamma El Annassers","Bab El Oued","Bologhine","Casbah","Oued Koriche","Bir Mourad Raïs","El Biar","Bouzaréah","Bab Ezzouar","Ben Aknoun","Dély Ibrahim","El Mouradia","Hydra","Mohammadia","Bordj El Kiffan","El Harrach","Baraki","Hussein Dey","Kouba","Bachdjerrah","Dar El Beïda","Bab El Oued","Ain Benian","Staouéli","Zeralda","Mahelma","Rahmania","Souidania","Cheraga","Ouled Fayet","El Achour","Draria","Douéra","Baba Hassen","Khraicia","Saoula","Birtouta","Tessala El Merdja","Sidi Moussa","Ain Taya","Bordj El Bahri","El Marsa","Aïn Benian"] },
+            17: { name: "Djelfa", communes: ["Djelfa","Moudjebara","El Khemis","Sidi Baizid","Mliliha","El Idrissia","Douis","Hassi Bahbah","El Aïoun","El Iskandarya","Ain Oussera","Aïn El Ibel","Charef","Selmana","Ain Chouhada","Zaccar","Had Sahary","Guernini","Sidi Ladjel","Birine","Bouira Lahdab","Zemmel","Sed Rahal","Faidh El Botma","Dar Chioukh","Zaafrane","Deldoul","El Guedid","Hassi El Euch","Messaad","El Khemiss","Oum Laadham"] },
+            18: { name: "Jijel", communes: ["Jijel","El Aouana","Ziama Mansouriah","El Milia","Chekfa","Chahna","El Ancer","Selma Ben Ziada","Kaous","Ghebala","Bouraoui Belhadef","Djimla","Ouled Yahia","Boudriaa Ben Yadjis","Beni Yadjis","Texenna","Sidi Maarouf","Djemaa Beni Habibi","Ouled Rabah","Emir Abdelkader","Taher"] },
+            19: { name: "Sétif", communes: ["Sétif","Ain El Kebira","Aouras","Beni Aziz","Beni Hocine","Bir Haddada","Bouandas","Bougaâ","Bousselam","Bir El Arch","Belaâ","Belaa","Dehamcha","Djemila","El Eulma","El Ouricia","Guellal","Guenzet","Guergour","Hammam Guergour","Hammam Sokhna","Harbil","Ksar El Abtal","Maaouia","Mezloug","Oued El Barada","Ouled Sabor","Ouled Si Ahmed","Rasfa","Rozfa","Salah Bey","Serdj El Ghoul","Talaifacene","Tizi N'Bechar","Tachouda","Tizi Noukdal","Ain Azel","Aïn Arnat","Aïn Lahdjar","Aïn Legradj","Aïn Oulmane","Aïn Roua","Amoucha","Bazer Sakhra","Belaa"] },
+            20: { name: "Saïda", communes: ["Saïda","Doui Thabet","El Hassasna","Youb","Sidi Ahmed","Aïn El Hadjar","Ouled Brahim","Sidi Boubekeur","El Breidj","Maamora","El Hoceinia","Sidi Amar","Aïn Sultan","Sidi Othmane","Aïn Skhoun","Moulay Larbi","Tircine","Balloul","Aïn Lekbira","Ouled Khaled"] },
+            21: { name: "Skikda", communes: ["Skikda","El Hadaïek","Ben Azzouz","Zerdazas","Ouled Attia","Aïn Zouit","El Harrouch","Salah Bouchaour","Bekkouche Lakhdar","Hamadi Krouma","Oum Toub","Beni Zid","Garaet Guebala","Aïn Bouziane","Ramdane Djamel","Tamalous","El Marsa","Collo","Cheraia","Beni Oulbane","Kerkera","Aïn Charchar","Bourmerdes","Fazara","Zitouna","Sidi Mezghiche","Azzaba","Stora","Djendel Saadi Mohamed","Emdjez Edchich","Ouled Hbaba","Benazouz"] },
+            22: { name: "Sidi Bel Abbès", communes: ["Sidi Bel Abbès","Tessala","Mezaourou","Temouchent","Tilmouni","Sidi Lahcène","Aïn Tindamine","Mezaourou","Aïn El Berd","Sidi Ali Benyoub","Ras El Ma","Sfisef","Sidi Brahim","Oued Taourira","Benachiba Chelia","Ain El Berd","Marhoum","Mostefa Ben Brahim","Sidi Chaib","Zerouala","Boukhanifis","Télagh","Tafissour","Amarnas","Ben Badis","Aïn Tindamine","Aïn Kada","Bedrabine El Mokrani","Aïn Adden"] },
+            23: { name: "Annaba", communes: ["Annaba","El Hadjar","Berrahal","El Eulma","El Bouni","Oued El Aneb","Chetaïbi","Seraïdi","Aïn Berda","Eulma"] },
+            24: { name: "Guelma", communes: ["Guelma","Nechmaya","Oued Zenati","Héliopolis","Hammam Debagh","Aïn Makhlouf","Aïn Ben Beida","Bouchegouf","Medjez Amar","Bordj Sabat","Medjez Sfa","Belkheïr","Tamba","Bendjerrah","El Fedjoudj","Boumahra Ahmed","Bou Hachana","Tamlouka","Djeballah Khemissi","El Kerma","Aïn Larbi","Roknia","Hammam N'Bails","Ras El Agba","Sellaoua Announa","Aïn Régada","Oued Fragha","Beni Mezline","Badjarah"] },
+            25: { name: "Constantine", communes: ["Constantine","El Khroub","Aïn Abid","Beni Hamidane","Ouled Rahmoune","Aïn Smara","Didouche Mourad","Hamma Bouziane","Zighoud Youcef","Ibn Ziad","Messaoud Boudjriou","Ouled Brahim"] },
+            26: { name: "Médéa", communes: ["Médéa","Ain Boucif","El Azizia","Oum El Djalil","Ouled Deide","Moudjeber","Sidi Zahar","Aïn Chouikh","Ksar El Boukhari","Zoubiria","El Oqbia","Aïn Ouksir","El Ouinet","Tifariti","Ouamri","El Hamdania","El Omaria","Ouled Hellal","Tafraout","Seghouane","Boghar","Ain Oussera","Derrag","El Meghouela","Ain Boucif","Ouzera","Sidi Naamane","Boughezoul","Chahbounia","El Khechna","Ben Chicao","Djouab","Mahedia","Rebaia","Berrouaghia","Mihoub","Benchicao","Aziz","Oued Harbil","Aïn Boucif","Bir Ben Laabed","El Aissaouia","Ouled Maaref","Sidi Naamane","Yalel","Soualem","Cheniguel","Tlaihet"] },
+            27: { name: "Mostaganem", communes: ["Mostaganem","Aïn Nouissy","Aïn Tédelès","Mazagran","Mesra","Hassi Mameche","Stidia","Bouguirat","El Hassiane","Sidi Ali","Sirat","Ouled Maalah","Touahria","Aïn Boudinar","Sour","Oued El Kheir","Mansourah","Kheireddine","Aïn Sidi Cherif","Fornaka","Mezeghrane","Abdelmalek Ramdane","Sayada","Hadjadj","Sidi Belatar","Ben Abdelmalek R","Belbhir"] },
+            28: { name: "M'Sila", communes: ["M'Sila","Hammam Dalaa","Ouled Mansour","Belaiba","Aïn El Melh","Aïn El Hadjel","Sidi Aïssa","Maadid","Hammam Dalaa","Mtarfa","Boussaada","Aïn Oussara","Sidi M'Hamed","Berhoum","Ouled Slimane","Ouled Derradj","Khoubana","Aïchoune","Magra","Tamsa","Dehahna","Aïn Fares","El Hamel","Soumâa","Djebel Messaad","Bir Foda","Bou Saada","Sidi Hadjeres","El Houamed","El Mekimen","Aïn Rich","Sidi Ameur","Aïn Lahdjel","Beni Ilmane","Medjedel","Ouled Addi Guebala","Benzouh","Oued Chair"] },
+            29: { name: "Mascara", communes: ["Mascara","Tizi","Maoussa","Aïn Fares","Aïn Fekan","Benian","Khalouia","Oued El Abtal","Aïn Fares","Ghriss","Nesmoth","Hacine","Sidi Kada","Bouhanifia","Mahia","Sidi Abdelmoumen","Tighennif","El Bordj","Matemore","Zahana","Sidi Boussaid","El Ghomri","Froha","Sig","El Gaada","Oggaz","Alaimia","Ghrissia","Oued Taria","Aouf","Bou Hanifia","Makdha","Abd El Malek Ramdane","Ferraguig","El Keurt","El Menaouer","Sidi Kada"] },
+            30: { name: "Ouargla", communes: ["Ouargla","Rouissat","El Hdjira","El Alia","Ain Beida","Hassi Messaoud","Nezla","Touggourt","Tamacine","Benaceur","Taibet","Tarsine","M'Naguer","Zaouia El Abidia","Megarine","El Borma","Sidi Slimane","Sidi Khouiled"] },
+            31: { name: "Oran", communes: ["Oran","Bir El Djir","Hassi Mefsoukh","Sidi Chami","Esnia","Es Senia","Misserghine","El Kerma","Arzew","Bethioua","Marsat El Hadjadj","Aïn El Berd","Sidi Benyebka","Hassi Bounif","Mers El Kébir","Ain El Turk","Bousfer","El Ançor","Gdyel","Tafraoui","Sidi Ben Yebka","Hassi Ben Okba","El Braya","Oued Tlelat"] },
+            32: { name: "El Bayadh", communes: ["El Bayadh","Rogassa","Stitten","El Abiodh Sidi Cheikh","Brezina","Ghassoul","Boualem","El Bnoud","Chellala","Bougtoub","El Kheiter","Krakda","Cheguig","Sidi Tifour","Beni Ikhlef","Tousmouline","Aïn El Orak","Kef El Ahmar"] },
+            33: { name: "Illizi", communes: ["Illizi","Djanet","In Aménas","Bordj Omar Driss"] },
+            34: { name: "Bordj Bou Arréridj", communes: ["Bordj Bou Arréridj","Aïn Tesra","Bir Kasdali","El Achir","Ras El Oued","Bordj Ghdir","El Main","El Hamadia","El Mezari","Heliopolis","Zagrara","Mansourah","Djaafra","Ghilassa","Khabouzia","Tassameurt","Oueld Brahem","Medjana","Taglait","El Annasser","Tixter","Hasnaoua","Theniet En Nasr","Aïn Arab","Hassi Bakhti","Rabta","Tefreg","El Oued","Bir Kessem"] },
+            35: { name: "Boumerdès", communes: ["Boumerdès","Dellys","Isser","Zemmouri","Si Mustapha","Timezrit","Corso","Ouled Moussa","Larbaa Nath Irathen","Boudouaou","Ouled Heddadj","Boudouaou El Ufrane","Souk El Had","Khemis El Khechna","El Kherba","Beni Amrane","Thenia","Tidjelabine","Ain Taya","Djinet","Naciria","Baghlia","Sidi Daoud","Ben Choud","Hamadi"] },
+            36: { name: "El Tarf", communes: ["El Tarf","Ben M'Hidi","Bouchegouf","El Kala","Besbes","Lac des Oiseaux","El Aïoun","Zerizer","Dréan","Bouteldja","Aïn El Assel","Chebaita Mokhtar","Hammam Beni Salah","Oued Zitoun","Souarekh","Chihani","Asfour","Bouhadjar","Ain Kerma","Raml Souk"] },
+            37: { name: "Tindouf", communes: ["Tindouf","Oum El Assel"] },
+            38: { name: "Tissemsilt", communes: ["Tissemsilt","Khemisti","Lardjem","Lazharia","Beni Chaib","Sidi Abed","Ouled Bessem","Tamalaht","Theniet El Had","Layoune","Sidi Boutouchent","Beni Lahcene","Maasem","Bargou","Youssoufia","Aïn Dzarit","Aïn Boucif","Ammari","Bordj El Emir Abdelkader","Sidi Slimane","El Brouj"] },
+            39: { name: "El Oued", communes: ["El Oued","Robbah","Ourmas","Guemar","Taghzout","Debila","Hamraia","Taghzout","El Ogla","Kouinine","Reguiba","Bayadha","Sidi Aoun","Taghzout","Oum Touyour","Sidi Amrane","Djamaa","Tendla","Mih Ouansa","Still","Magrane","El Ogla El Malha","Hassi Khalifa","Hassi Maamar","Hassi El Gara"] },
+            40: { name: "Khenchela", communes: ["Khenchela","Babar","El Hamma","Kais","Khirane","Aïn Touila","Chechar","El Mahmal","Ensigha","El Ouldja","Ouled Rechaich","Remila","M'Sara","Taouzient","Aïn Mimoun","Djellal","Tamza"] },
+            41: { name: "Souk Ahras", communes: ["Souk Ahras","Safel","Hanancha","Machroha","Aïn Soltane","Ouled Driss","Drea","Taoura","Bir Bouhouche","Sedrata","Medjez Sfa","Aïn Zana","Aïn Bara","M'daourouch","Terraguelt","Khedara","Ouled Moumen","Ragouba","Zaarouria","Mechroha","El Aïoun","Oued Keberit","Aïn Ouab","Bein Ouissane","Safel","Sidi Fredj"] },
+            42: { name: "Tipaza", communes: ["Tipaza","Aïn Tagourait","Cherchell","Damous","Khemisti","Aïn Benian","Fouka","Hadjout","Meselmoun","Nador","Koléa","Aghbal","Meurad","Mostaghanem","Bou Ismail","Ahmer El Aïn","Oued El Djemaa","El Nador","Sidi Ghilès","Menacer","Aghbal","Tipaza","Bourkika","Larhat"] },
+            43: { name: "Mila", communes: ["Mila","Ferdjioua","Chelghoum Laïd","Tadjenanet","Aïn Beida Harriche","Rouached","Grarem Gouga","Oued Seguen","Benyahia Abderrahmane","Aïn Tine","Sidi Khelifa","Telerghma","Yahia Beni Guecha","Aïn Mellouk","El Mechira","Zeghaia","Amir Abdelkader","Ouled Hacene","Hamala","Elayadi Barbes","Tessala Lemtai","Ahmed Rachedi","Bouhatem","Terrai Bainen","El Ouahchi","Oued Khrouf","Bouhatem","Sidi Merouane","Taibat","Teleghma","Dehahna"] },
+            44: { name: "Aïn Defla", communes: ["Aïn Defla","Miliana","Boumedfaa","Mekhatria","Hoceinia","Arib","El Amra","El Abadia","Hammam Righa","Ain Boeuf","Bourached","Ben Allal","Tacheta Zougagha","Guettara","El Mehadia","El Attaf","Djendel","Bir Ould Khelifa","Sidi Lakhdar","Khemis Miliana","Aïn Bouyahia","El Hassania","Barbouche","Belaas","Lefhiouane","Zeddine","El Hassania","Bathia","Bordjoun","Sidi Bakhti","Boumedfaa","Bou Sber"] },
+            45: { name: "Naâma", communes: ["Naâma","Mécheria","Aïn Sefra","Sfissifa","Moghrar","Assela","Djeniene Bourezg","El Biod","El Kasdir","Mekmen Ben Amar","Tiout"] },
+            46: { name: "Aïn Témouchent", communes: ["Aïn Témouchent","El Amria","Hammam Bouhadjar","El Malah","Sidi Ben Adda","Hassi El Ghella","El Emir Abdelkader","El Ogla","Ain Kihal","Beni Saf","El Hassasna","Oulhassa El Gheraba","Sidi Safi","Mesra","Aghlal","Terga","Ain El Arba","Oued El Kirane","Sidi Ouriache","Chentouf","Ain Tolba","Tabia"] },
+            47: { name: "Ghardaïa", communes: ["Ghardaïa","Berriane","Daya Ben Dahoua","El Atteuf","Zelfana","Guerrara","Metlili","El Meniaa","Bounoura","Hassi El Fehal","Dhaya","Sebseb","Mansoura","Bouiane"] },
+            48: { name: "Relizane", communes: ["Relizane","Aïn Tarek","Edmite","Ramka","Ouarizane","Yellel","Smia","Lahlef","El Hamadna","Mendes","Djidioua","Mazouna","Oued Rhiou","Sidi M'Hamed Benali","Aïn El Hamam","El Guettar","Zemmora","Sidi Lazreg","Ouled Sidi Mihoub","Had Echkalla","Mediouna","El Matmar","Ammi Moussa","Dar Ben Abdellah","Sidi Khettab","Bendaoud"] },
+            49: { name: "Timimoun", communes: ["Timimoun","Aougrout","Charouine","Deldoul","Ouled Saïd","Talmine","Ouled Ahmed Timmi","Aoulef","Fenoughil","Aougrout","Tit","Reggane","Zaouiet Kounta","Tsabit","Bouda"] },
+            50: { name: "Bordj Badji Mokhtar", communes: ["Bordj Badji Mokhtar","Timiaouine"] },
+            51: { name: "Ouled Djellal", communes: ["Ouled Djellal","Doucen","Ras El Miaad","Sidi Khaled","El Hadjeb","M'Chouneche","Ain Naga","Tolga","Besbes","El Feidh","El Ghrous","Ourlal","Bouchagroune","Foughala"] },
+            52: { name: "Béni Abbès", communes: ["Béni Abbès","El Ouata","Kerzaz","Ksabi","Tamtert","Timoudi","Beni Ounif","Lahmar","Igli","Abadla","Kenadsa"] },
+            53: { name: "In Salah", communes: ["In Salah","In Ghar","Foggaret El Arab","Ianett","Aoulef"] },
+            54: { name: "In Guezzam", communes: ["In Guezzam","Tin Zaouatine"] },
+            55: { name: "Touggourt", communes: ["Touggourt","Temacine","Nezla","Hamraia","Megarine","Blidate","Zaouia El Abidia","El Hadjira","M'Naguer","Benaceur","Taibet","Tarsine"] },
+            56: { name: "Djanet", communes: ["Djanet","Bordj El Haoues"] },
+            57: { name: "El M'Ghair", communes: ["El M'Ghair","Djamaa","Sidi Amrane","Still","Mégarine","Oum Touyour","Tendla","Bayadha","Kouinine","Reguiba","Robbah","Debila","Guemar"] },
+            58: { name: "El Meniaa", communes: ["El Meniaa","Hassi Gara","Hassi Fehal","Sebseb","Bouiane","Dhaya"] }
+        };
+
+        function getCommunes(wilayaIndex) {
+            const entry = wilayaCommunes[parseInt(wilayaIndex)];
+            return entry ? entry.communes : ["Commune Chef-lieu"];
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (window.lucide) lucide.createIcons();
+
+            // Load Product from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const product = await getProduct(productId);
+
+            if (!product) {
+                document.getElementById('checkoutBox').innerHTML = `<h3 style="text-align:center; color: #fff;">Error: Product not found.</h3><div style="text-align:center; margin-top:2rem;"><a href="computers.html" class="btn btn-outline">Go Back</a></div>`;
+                return;
+            }
+
+            // Populate Product UI
+            document.getElementById('checkoutImage').src = product.image;
+            document.getElementById('checkoutName').textContent = product.name;
+            const formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+            document.getElementById('checkoutPrice').textContent = formatter.format(product.price);
+
+            // Update quantity display dynamically
+            document.getElementById('quantity').addEventListener('input', (e) => {
+                document.getElementById('summaryQty').textContent = e.target.value || 1;
+            });
+
+            // Populate Wilayas
+            const wSelect = document.getElementById('wilaya');
+            Object.entries(wilayaCommunes).forEach(([id, data]) => {
+                const opt = document.createElement('option');
+                opt.value = id;
+                opt.textContent = `${id} - ${data.name}`;
+                wSelect.appendChild(opt);
+            });
+
+            // Handle Wilaya Change
+            const cSelect = document.getElementById('commune');
+            wSelect.addEventListener('change', (e) => {
+                cSelect.innerHTML = '<option value="" disabled selected>Select Commune...</option>';
+                cSelect.disabled = false;
+                
+                const communes = getCommunes(e.target.value);
+                communes.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c;
+                    opt.textContent = c;
+                    cSelect.appendChild(opt);
+                });
+            });
+
+            // Handle Form Submittal
+            const checkoutForm = document.getElementById('checkoutForm');
+            checkoutForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                // Build Order Object
+                const orderData = {
+                    productId: product.id,
+                    productName: product.name,
+                    quantity: document.getElementById('quantity').value,
+                    customer: {
+                        name: document.getElementById('fullName').value.trim(),
+                        phone: document.getElementById('phone').value.trim(),
+                        wilaya: wilayaCommunes[parseInt(wSelect.value)]?.name || wSelect.value,
+                        commune: cSelect.value
+                    },
+                    totalPrice: product.price * parseInt(document.getElementById('quantity').value)
+                };
+
+                try {
+                    // Save to backend
+                    const success = await saveOrder(orderData);
+                    if (success) {
+                        // Show Success
+                        document.getElementById('checkoutBox').style.display = 'none';
+                        document.getElementById('successMessage').style.display = 'block';
+                    } else {
+                        alert("Failed to place order. Please check your connection.");
+                    }
+                } catch (error) {
+                    alert("Order Error: " + error.message);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

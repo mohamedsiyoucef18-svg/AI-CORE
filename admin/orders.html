@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - AI Tech Hub Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+</head>
+<body class="admin-body">
+
+    <!-- Sidebar Placeholder -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Topbar Placeholder -->
+        <div id="topbar-container"></div>
+
+        <!-- Content -->
+        <div class="admin-content animate-fade">
+            <div class="orders-header">
+                <div>
+                    <h2>All Orders</h2>
+                    <p class="orders-count" id="ordersCount">Loading...</p>
+                </div>
+                <button class="btn btn-outline" id="clearAllBtn" data-role-required="admin" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">
+                    <i data-lucide="trash-2" style="width:16px; height:16px;"></i> Clear All
+                </button>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="table-container" id="ordersTableContainer">
+                <table id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                            <th>Location</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i data-lucide="inbox"></i>
+                <h3>No Orders Yet</h3>
+                <p>Orders submitted on the checkout page will appear here automatically.</p>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { bootstrapAdmin } from '../js/admin-common.js';
+        document.addEventListener('DOMContentLoaded', () => bootstrapAdmin('orders'));
+    </script>
+</body>
+</html>

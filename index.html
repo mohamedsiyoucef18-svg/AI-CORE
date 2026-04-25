@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tech Hub - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome / Lucide via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Specific home page styles */
+        .home-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .center-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        /* User will provide the background image, we set a default class */
+        .home-bg {
+            background-image: url('1-page.pnj.png'); /* User provided */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .language-selector:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .start-btn {
+            font-size: 1.5rem;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            margin-top: 2rem;
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 10px rgba(0, 210, 255, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(0, 210, 255, 0.8), 0 0 10px rgba(157, 78, 221, 0.6); }
+            100% { box-shadow: 0 0 10px rgba(0, 210, 255, 0.4); }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #fff, var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body class="home-bg">
+    <div class="bg-overlay"></div>
+    <div class="home-container animate-fade">
+        <nav class="top-nav">
+            <a href="index.html" class="nav-brand">
+                <i data-lucide="cpu"></i> AI-CORE
+            </a>
+            <div class="nav-links" style="align-items: center;">
+                <a href="index.html" style="color: var(--accent-blue);" data-i18n="nav_home">Home</a>
+                <a href="computers.html" data-i18n="nav_computers">Computers</a>
+                <a href="admin/login.html" class="btn btn-outline" style="padding: 0.5rem 1rem;" data-i18n="nav_admin">Admin Login</a>
+                <div class="language-dropdown-container" style="margin-left: 1rem;">
+                    <div class="language-selector toggle-lang" style="background:transparent; border:1px solid var(--border-color); padding:0.5rem 1rem; align-items:center; display:flex; cursor:pointer; border-radius: 20px;">
+                        <i data-lucide="globe" style="width: 18px; height: 18px;"></i>
+                        <span id="current-lang-text" style="margin:0 5px;">EN</span>
+                        <i data-lucide="chevron-down" style="width: 16px; height: 16px;"></i>
+                    </div>
+                    <div class="language-dropdown">
+                        <a href="#" class="lang-option" data-lang="en">English</a>
+                        <a href="#" class="lang-option" data-lang="fr">Français</a>
+                        <a href="#" class="lang-option" data-lang="ar">العربية</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="center-content">
+            <h1 class="hero-title animate-slide-up" data-i18n="hero_title">WELCOME TO THE FUTURE</h1>
+            <p class="hero-subtitle animate-slide-up" style="animation-delay: 0.2s;" data-i18n="hero_subtitle">
+                Discover a legacy of practical innovation and technical excellence designed for global industry challenges.
+            </p>
+            <a href="computers.html" class="btn btn-primary start-btn animate-slide-up" style="animation-delay: 0.4s;">
+                <span data-i18n="btn_start">LET'S START</span> <i data-lucide="arrow-right"></i>
+            </a>
+        </main>
+    </div>
+
+    <!-- Init scripts (module) -->
+    <script type="module">
+        import { initLanguageSelector } from './js/i18n.js';
+        initLanguageSelector();
+    </script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

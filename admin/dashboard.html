@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AI Tech Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+</head>
+<body class="admin-body">
+
+    <!-- Sidebar Placeholder -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Topbar Placeholder -->
+        <div id="topbar-container"></div>
+
+        <div class="admin-content animate-fade">
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="box"></i></div>
+                    <div class="stat-info">
+                        <h4>Total Products</h4>
+                        <div class="value" id="statProducts">0</div>
+                        <div class="stat-trend" id="trendProducts"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(157, 78, 221, 0.1); color: var(--accent-purple);">
+                        <i data-lucide="dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Total Revenue</h4>
+                        <div class="value" id="statSales">$0</div>
+                        <div class="stat-trend" id="trendSales"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(0, 229, 255, 0.1); color: #00e5ff;">
+                        <i data-lucide="shopping-cart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Total Orders</h4>
+                        <div class="value" id="statOrders">0</div>
+                        <div class="stat-trend" id="trendOrders"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(76, 209, 55, 0.1); color: #4cd137;">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Unique Customers</h4>
+                        <div class="value" id="statCustomers">0</div>
+                        <div class="stat-trend" id="trendCustomers"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="dashboard-grid">
+
+                <!-- Orders Over Time Chart -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i data-lucide="trending-up"></i> Orders Over Time</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="ordersChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Products Chart -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i data-lucide="bar-chart-2"></i> Top Products</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="productsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i data-lucide="clock"></i> Recent Orders</h3>
+                        <a href="orders.html">View all →</a>
+                    </div>
+                    <div id="recentOrdersList">
+                        <div class="empty-mini">No orders yet. Orders submitted via the shop will appear here.</div>
+                    </div>
+                </div>
+
+                <!-- Top Selling Products List -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i data-lucide="award"></i> Best Sellers</h3>
+                        <a href="orders.html">View orders →</a>
+                    </div>
+                    <div id="topProductsList">
+                        <div class="empty-mini">No sales data yet.</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { bootstrapAdmin } from '../js/admin-common.js';
+        document.addEventListener('DOMContentLoaded', () => bootstrapAdmin('dashboard'));
+    </script>
+</body>
+</html>

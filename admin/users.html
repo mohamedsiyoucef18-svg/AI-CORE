@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - AI Tech Hub Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+</head>
+<body class="admin-body">
+
+    <!-- Sidebar Placeholder -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Topbar Placeholder -->
+        <div id="topbar-container"></div>
+
+        <div class="admin-content animate-fade">
+            <div class="page-header-actions">
+                <div>
+                    <h2>User Accounts</h2>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Manage administrative access and pending requests.</p>
+                </div>
+            </div>
+
+            <!-- Create Account Section (Admin only) -->
+            <div id="createSection" class="section-card">
+                <h3><i data-lucide="user-plus"></i> Add New User</h3>
+                <div id="formAlert" class="alert-box"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="newEmail" class="form-control" placeholder="user@site.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Temporary Password</label>
+                        <input type="password" id="newPassword" class="form-control" placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label>Assign Role</label>
+                        <select id="newRole" class="form-control">
+                            <option value="viewer">Viewer</option>
+                            <option value="editor">Editor</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="createUserBtn">
+                         Create Account
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pending Requests Section (Admin only) -->
+            <div id="pendingSection" class="section-card" style="display: none;">
+                <h3>
+                    <i data-lucide="clock"></i> Pending Requests
+                    <span id="pendingCount" style="background:rgba(255,165,0,0.15); color:#ffa500; border:1px solid rgba(255,165,0,0.3); padding:0.15rem 0.6rem; border-radius:12px; font-size:0.78rem; margin-left:0.5rem;"></span>
+                </h3>
+                <div id="pendingList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- All Users Table -->
+            <div class="section-card">
+                <h3><i data-lucide="users"></i> All Users</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { bootstrapAdmin } from '../js/admin-common.js';
+        document.addEventListener('DOMContentLoaded', () => bootstrapAdmin('users'));
+    </script>
+</body>
+</html>

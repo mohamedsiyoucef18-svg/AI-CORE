@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management - AI-CORE Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+</head>
+<body class="admin-body">
+
+    <!-- Sidebar Placeholder -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Topbar Placeholder -->
+        <div id="topbar-container"></div>
+
+        <div class="admin-content animate-fade">
+            <div class="page-header-actions">
+                <div>
+                    <h2 style="color: #fff; margin-bottom: 0.25rem;">System Inventory</h2>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Manage and track all high-performance system models.</p>
+                </div>
+                <button id="addBtnToolbar" class="btn btn-primary" data-role-required="editor">
+                    <i data-lucide="plus"></i> Add New Product
+                </button>
+            </div>
+
+            <div class="inventory-stats">
+                <div class="inv-stat-card">
+                    <span>Total Systems</span>
+                    <strong id="totalCount">0</strong>
+                </div>
+                <div class="inv-stat-card">
+                    <span>Active Inventory Value</span>
+                    <strong id="totalValue">$0</strong>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="productsTable">
+                    <thead>
+                        <tr>
+                            <th>Preview</th>
+                            <th>Model Name</th>
+                            <th>Base Price</th>
+                            <th>Primary Processor</th>
+                            <th>Conf / Storage</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Shared Modals are handled by AdminUI (admin-common.js) -->
+
+    <script type="module">
+        import { bootstrapAdmin } from '../js/admin-common.js';
+        document.addEventListener('DOMContentLoaded', () => bootstrapAdmin('products'));
+    </script>
+</body>
+</html>

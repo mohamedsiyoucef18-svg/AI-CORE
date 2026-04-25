@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tech Hub - Computers</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .page-container {
+            padding-top: 80px; /* Space for fixed nav if any, or just padding */
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            width: 100%;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+            padding-bottom: 4rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 210, 255, 0.2);
+            border-color: rgba(0, 210, 255, 0.3);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .product-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .spec-item i {
+            color: var(--accent-purple);
+            width: 16px;
+            height: 16px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .product-actions .btn {
+            flex: 1;
+            font-size: 0.85rem;
+            padding: 0.6rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .page-header h2 {
+            font-size: 2rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        body {
+            background-image: url('2-page.pnj.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-overlay"></div>
+    
+    <nav class="top-nav">
+        <a href="index.html" class="nav-brand">
+            <i data-lucide="cpu"></i> AI-CORE
+        </a>
+        
+        <div class="nav-links" style="align-items: center;">
+            <a href="index.html" data-i18n="nav_home">Home</a>
+            <a href="computers.html" style="color: var(--accent-blue);" data-i18n="nav_computers">Computers</a>
+            <a href="admin/login.html" class="btn btn-outline" style="padding: 0.5rem 1rem;" data-i18n="nav_admin">Admin Login</a>
+            <div class="language-dropdown-container" style="margin-left: 1rem;">
+                <div class="language-selector toggle-lang" style="background:transparent; border:1px solid var(--border-color); padding:0.5rem 1rem; align-items:center; display:flex; cursor:pointer; border-radius: 20px;">
+                    <i data-lucide="globe" style="width: 18px; height: 18px;"></i>
+                    <span id="current-lang-text" style="margin:0 5px;">EN</span>
+                    <i data-lucide="chevron-down" style="width: 16px; height: 16px;"></i>
+                </div>
+                <div class="language-dropdown">
+                    <a href="#" class="lang-option" data-lang="en">English</a>
+                    <a href="#" class="lang-option" data-lang="fr">Français</a>
+                    <a href="#" class="lang-option" data-lang="ar">العربية</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-container animate-fade">
+        <div class="page-header">
+            <div>
+                <h2 data-i18n="comp_title">High-Performance Systems</h2>
+                <p data-i18n="comp_subtitle">Engineered for next-generation applications and extreme computing.</p>
+            </div>
+            <div>
+                <!-- Extra filter or sorting could go here -->
+            </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be injected here via JS -->
+            <p>Loading systems...</p>
+        </div>
+    </main>
+
+    <script type="module">
+        import { getProducts } from './js/data.js';
+        import { initLanguageSelector, translateDOM } from './js/i18n.js';
+
+        // Initialize i18n
+        initLanguageSelector();
+
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
+        };
+
+        const renderProducts = async () => {
+            try {
+                const products = await getProducts();
+                const grid = document.getElementById('productsGrid');
+                
+                if (products.length === 0) {
+                    grid.innerHTML = `<p data-i18n="no_systems">No systems available at the moment.</p>`;
+                    return;
+                }
+
+                grid.innerHTML = products.map(p => `
+                    <div class="product-card">
+                        <img src="${p.image}" alt="${p.name}" class="product-image" onerror="this.src='https://via.placeholder.com/600x400?text=System+Image'">
+                        <div class="product-info">
+                            <h3 class="product-name">${p.name}</h3>
+                            <div class="product-price">${formatCurrency(p.price)}</div>
+                            
+                            <div class="product-specs">
+                                <div class="spec-item">
+                                    <i data-lucide="cpu"></i>
+                                    <span>${p.processor}</span>
+                                </div>
+                                <div class="spec-item">
+                                    <i data-lucide="memory-stick"></i>
+                                    <span>${p.ram}</span>
+                                </div>
+                                <div class="spec-item">
+                                    <i data-lucide="hard-drive"></i>
+                                    <span>${p.storage}</span>
+                                </div>
+                                <div class="spec-item">
+                                    <i data-lucide="info"></i>
+                                    <span>${p.specs}</span>
+                                </div>
+                            </div>
+
+                            <div class="product-actions">
+                                <button class="btn btn-primary" onclick="window.location.href='checkout.html?id=${p.id}'"><i data-lucide="shopping-cart"></i> <span data-i18n="btn_buy">Buy</span></button>
+                                <button class="btn btn-outline" data-i18n="btn_details">Details</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Re-translate after rendering dynamically added content
+                translateDOM();
+                // Re-initialize icons for dynamically added content
+                if (window.lucide) lucide.createIcons();
+            } catch (error) {
+                console.error("Failed to render products:", error);
+            }
+        };
+
+        // Expose renderProducts to global scope so i18n switcher can trigger it
+        window.renderProducts = renderProducts;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await renderProducts();
+        });
+    </script>
+</body>
+</html>

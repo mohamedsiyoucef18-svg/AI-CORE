@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - AI Tech Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--admin-bg);
+        }
+        .login-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mt-4 { margin-top: 1.5rem; }
+        .error-msg {
+            color: #ff4757;
+            text-align: center;
+            margin-bottom: 1rem;
+            display: none;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper animate-slide-up">
+        <div class="login-container">
+            <div class="text-center" style="margin-bottom: 2rem;">
+                <a href="../index.html" class="nav-brand" style="justify-content: center; margin-bottom: 1rem;">
+                    <i data-lucide="cpu"></i> AI-CORE
+                </a>
+                <h2>Admin Access</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Sign in to your account</p>
+            </div>
+
+            <div id="errorMsg" class="error-msg">Invalid email or password</div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="admin@site.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="checkbox" id="remember">
+                    <label for="remember" style="color: var(--text-secondary); font-size: 0.9rem; cursor: pointer;">Remember me</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Login <i data-lucide="log-in"></i>
+                </button>
+            </form>
+
+            <div class="mt-4" style="font-size: 0.8rem; color: var(--text-secondary); padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                <p><strong>Demo Accounts:</strong></p>
+                <p>Admin: admin@site.com / password123</p>
+                <p>Editor: editor@site.com / password123</p>
+                <p>Viewer: viewer@site.com / password123</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { login, isAuthenticated } from '../js/auth.js';
+
+        // Redirect if already logged in
+        if (isAuthenticated()) {
+            window.location.href = 'dashboard.html';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email    = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            try {
+                const result = await login(email, password);
+                if (result.success) {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    errorMsg.style.display = 'block';
+                    if (result.reason === 'pending') {
+                        errorMsg.textContent = 'Your account is pending admin approval.';
+                    } else if (result.reason === 'rejected') {
+                        errorMsg.textContent = 'Your account request was rejected. Contact the admin.';
+                    } else {
+                        errorMsg.textContent = 'Invalid email or password.';
+                    }
+                }
+            } catch (err) {
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = 'Connection error: ' + err.message;
+            }
+        });
+
+        if (window.lucide) lucide.createIcons();
+    </script>
+</body>
+</html>
